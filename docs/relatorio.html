@@ -3,272 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
   <title>Testes e melhorias — Projeto Caridade</title>
   <link rel="stylesheet" href="manual.css">
 </head>
 <body>
-
   <header>
-    <h1>Projeto Caridade — Testes e melhorias</h1>
-    <p><strong>Autor:</strong> Matheus Arthur</p>
-
+    <h1>Testes e melhorias</h1>
+    <p>Resumo das alterações verificadas no Projeto Caridade.</p>
     <nav aria-label="Documentação">
-      <a href="index.html">Projeto</a> <a href="relatorio.html" aria-current="page">Melhorias</a> <a href="manual.html">Manual</a>
+      <a href="index.html">Projeto</a>
+      <a href="relatorio.html" aria-current="page">Melhorias</a>
+      <a href="manual.html">Manual</a>
+      <a href="visual.html">Home e imagens</a>
     </nav>
   </header>
-
   <main>
     <section>
-      <h2>Sobre esta etapa</h2>
-      <p>
-        Nesta etapa, fiz ajustes para melhorar o funcionamento do site,
-        facilitar o preenchimento dos formulários e organizar a navegação.
-        Mantive a identidade visual do projeto, com mudanças pontuais
-        nas mensagens, nos campos e na apresentação das informações.
-      </p>
-      <p>
-        Também acrescentei recursos ao perfil e ao cadastro de doações,
-        como o salvamento dos dados pessoais e a opção de anexar fotos.
-      </p>
-    </section>
-
-    <section>
-      <h2>1. Testes realizados</h2>
-      <p>
-        Utilizei testes automáticos com Node.js para conferir partes do
-        código e verificar o comportamento dos formulários em situações
-        de sucesso e erro.
-      </p>
-
-      <h3>O que foi verificado</h3>
-      <ul>
-        <li>Validação de e-mails corretos e incorretos.</li>
-        <li>Preenchimento da senha e confirmação no cadastro.</li>
-        <li>Ativação dos botões após o preenchimento dos campos.</li>
-        <li>Cadastro de doações com respostas simuladas do Firebase.</li>
-        <li>Bloqueio de envios repetidos durante o salvamento.</li>
-        <li>Manutenção dos dados preenchidos quando ocorre uma falha.</li>
-        <li>Existência dos arquivos e das imagens usados nas páginas.</li>
-        <li>Troca de conteúdo nas opções de contribuição da Home.</li>
-      </ul>
-
-      <p>
-        Na etapa inicial, os 15 testes gerais passaram.
-        Depois, acrescentei cinco testes da Home, que também passaram.
-        As melhorias seguintes receberam testes específicos para login,
-        fotos, edição do perfil e histórico de doações.
-      </p>
-
-      <h3>Como executar</h3>
-      <p>Com Node.js instalado, execute na pasta do projeto:</p>
+      <h2>Testes</h2>
+      <p>31 testes automatizados passaram: 15 gerais, 5 da Home e 11 de autenticação.</p>
       <pre><code>node tests/run.cjs
-node tests/home.cjs</code></pre>
-
-      <h3>Verificação no navegador</h3>
-      <p>
-        Também conferi a abertura do site, as mensagens do login,
-        a navegação pelo teclado e a organização das páginas em telas menores.
-        Na verificação inicial do celular, utilizei uma tela de
-        390 por 844 pixels.
-      </p>
-
-      <p>
-        Os testes automáticos usam respostas simuladas do Firebase.
-        Por isso, eles ajudam a verificar o código, mas não substituem
-        a conferência das contas, do salvamento e das permissões no banco real.
-      </p>
+node tests/home.cjs
+node tests/auth.cjs</code></pre>
+      <p>Os testes usam respostas simuladas do Firebase. Não confirmam login, gravações ou permissões no serviço real.</p>
     </section>
-
     <section>
-      <h2>2. Melhorias no acesso e na navegação</h2>
-
-      <h3>Entrada pelo endereço principal</h3>
-      <p>
-        Ajustei o arquivo inicial para que o endereço principal do site
-        abra a página de login automaticamente. Assim, o usuário não
-        precisa conhecer o caminho completo da página.
-      </p>
-
-      <h3>Login em telas menores</h3>
-      <p>
-        Reorganizei os espaços do login para facilitar o uso no celular.
-        Em telas pequenas, a imagem lateral deixa de aparecer e o
-        formulário recebe mais destaque.
-      </p>
-
-      <h3>Menu e uso pelo teclado</h3>
-      <p>
-        Melhorei os botões do menu, a indicação da página atual e a
-        identificação do elemento selecionado pelo teclado.
-        Os submenus podem ser fechados com a tecla Escape.
-      </p>
-    </section>
-
-    <section>
-      <h2>3. Login e cadastro</h2>
-      <p>
-        Ajustei a validação dos campos para apresentar as mensagens
-        durante o preenchimento. Também melhorei a identificação dos
-        campos e o envio do formulário pelo teclado.
-      </p>
-
+      <h2>Melhorias principais</h2>
       <ul>
-        <li>Mensagens de erro mais claras e em português.</li>
-        <li>Remoção de espaços acidentais no início e no final do e-mail.</li>
-        <li>Bloqueio de envios repetidos enquanto a operação está em andamento.</li>
-        <li>Reativação dos botões após uma falha.</li>
-        <li>Organização dos avisos para evitar mensagens repetidas.</li>
-      </ul>
-
-      <p>
-        No cadastro de doações, corrigi a verificação da conta para
-        aguardar a confirmação do Firebase antes de salvar.
-        Isso evita tratar uma sessão ainda em carregamento como
-        se o usuário estivesse desconectado.
-      </p>
-    </section>
-
-    <section>
-      <h2>4. Cadastro de doações e fotos</h2>
-      <p>
-        Melhorei os avisos de andamento, sucesso e erro no cadastro.
-        Quando o salvamento falha, os dados permanecem no formulário
-        para que o usuário possa tentar novamente.
-      </p>
-      <p>
-        Também incluí a opção de escolher uma foto do computador ou
-        celular, mantendo o link de imagem como alternativa.
-        A prévia aparece antes do envio, e a foto é salva junto com a doação.
-      </p>
-
-      <ul>
-        <li>Arquivos JPG, PNG ou WebP de até 10 MB.</li>
-        <li>Redução para até 800 pixels no lado maior, mantendo a proporção.</li>
-        <li>Redução do tamanho do arquivo para ocupar menos espaço no banco.</li>
-        <li>Aviso quando a imagem é inválida ou não cabe no limite definido.</li>
-        <li>Possibilidade de cadastrar uma doação sem valor.</li>
-      </ul>
-
-      <p>
-        As novas doações registram a conta que fez o cadastro.
-        Esse vínculo permite mostrar no perfil somente os itens
-        doados por aquele usuário.
-      </p>
-    </section>
-
-    <section>
-      <h2>5. Perfil do usuário</h2>
-      <p>
-        Substituí os dados fixos do perfil pelas informações da conta
-        conectada. Também adicionei o salvamento da foto no Firestore,
-        permitindo recuperá-la nos próximos acessos.
-      </p>
-
-      <h3>Dados editáveis</h3>
-      <p>
-        O usuário pode alterar seu contato, região e participação
-        diretamente no perfil. Os botões de salvar e cancelar permitem
-        confirmar as mudanças ou voltar aos dados anteriores.
-      </p>
-
-      <h3>Histórico de doações</h3>
-      <p>
-        Retirei os cartões de exemplo e passei a mostrar até quatro
-        fotos das doações mais recentes vinculadas à conta, sem valores.
-        Os cadastros antigos, que não identificavam o doador,
-        ficam fora desse histórico.
-      </p>
-
-      <p>
-        O acesso às fotos e aos dados pessoais depende das regras
-        do Firestore, que devem permitir a cada conta acessar
-        somente suas próprias informações.
-      </p>
-    </section>
-
-    <section>
-      <h2>6. Home e imagens</h2>
-      <p>
-        Reorganizei a Home para apresentar as formas de contribuição
-        de maneira mais simples. Mantive quatro opções interativas:
-        alimentos, roupas, higiene e tempo.
-      </p>
-      <p>
-        A página segue o padrão visual do restante do site, com
-        imagens de destaque, botões em coral e o mesmo rodapé.
-        Retirei etapas expansíveis e elementos decorativos
-        para simplificar a organização.
-      </p>
-      <p>
-        Utilizei seis imagens ilustrativas geradas por inteligência
-        artificial, com temas de colaboração, acolhimento e doação.
-        Elas representam a proposta do site e não são registros
-        de ações reais do projeto.
-      </p>
-    </section>
-
-    <section>
-      <h2>7. Organização e publicação</h2>
-      <p>
-        Organizei a documentação para apresentar o objetivo do projeto,
-        suas funcionalidades, as melhorias realizadas e as instruções
-        para executar o site.
-      </p>
-
-      <ul>
-        <li><strong>paginas:</strong> arquivos que formam o site.</li>
-        <li><strong>docs:</strong> páginas de apresentação e documentação.</li>
-        <li><strong>tests:</strong> testes automáticos do código.</li>
-        <li><strong>README.md:</strong> apresentação e instruções principais.</li>
-      </ul>
-
-      <p>
-        O código está disponível no GitHub e o site possui hospedagem
-        no Netlify. A pasta docs é utilizada para a apresentação
-        no GitHub Pages.
-      </p>
-
-      <ul>
-        <li>
-          <a href="https://github.com/matheusArthur/site-caridade">
-            Repositório no GitHub
-          </a>
-        </li>
-        <li>
-          <a href="https://creative-taffy-2ff166.netlify.app">
-            Site no Netlify
-          </a>
-        </li>
+        <li>Validação de formulários, mensagens de erro mais claras e bloqueio de envios repetidos.</li>
+        <li>Cadastro de doações com prévia de imagem; arquivos JPG, PNG e WebP até 10 MB são reduzidos para no máximo 800 px no lado maior.</li>
+        <li>Perfil atualizado com informações da conta e edição dos dados disponíveis.</li>
+        <li>Home com quatro opções de contribuição e navegação pelo teclado.</li>
+        <li>Ajustes de contraste, foco visível e layout para telas menores.</li>
       </ul>
     </section>
-
     <section>
-      <h2>8. Próximos ajustes</h2>
-      <p>
-        Apesar das melhorias, algumas partes ainda precisam de atenção
-        antes de ampliar o uso do site.
-      </p>
-
+      <h2>Limitações e próximos passos</h2>
       <ul>
+        <li>Validar login, salvamento e regras com o Firebase real.</li>
+        <li>Separar as solicitações por usuário e revisar a segurança dos dados exibidos.</li>
         <li>Integrar os formulários que ainda não enviam informações.</li>
-        <li>Separar o histórico de itens adquiridos por usuário.</li>
-        <li>Melhorar as permissões de acesso aos produtos no Firestore.</li>
-        <li>Revisar a segurança da exibição dos dados cadastrados.</li>
-        <li>Melhorar o controle das solicitações feitas ao mesmo item.</li>
-        <li>Organizar as versões do Firebase utilizadas nas páginas.</li>
+        <li>O sistema não processa pagamentos.</li>
       </ul>
-
-      <p>
-        O site também não possui processamento de pagamentos.
-        O campo de valor serve apenas para informar o valor do item.
-      </p>
+    </section>
+    <section>
+      <h2>Publicação</h2>
+      <ul>
+        <li><a href="https://github.com/matheusArthur/site-caridade">Repositório no GitHub</a></li>
+        <li><a href="https://creative-taffy-2ff166.netlify.app/html/index.html">Aplicação no Netlify</a></li>
+      </ul>
+      <p class="notice">O GitHub Pages ainda não está publicado.</p>
     </section>
   </main>
-
-  <footer>
-    <p>Projeto Caridade — Matheus Arthur</p>
-  </footer>
-
+  <footer><p>Projeto Caridade — Matheus Arthur</p></footer>
 </body>
 </html>
-

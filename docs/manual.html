@@ -3,91 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manual — Projeto Caridade</title>
   <meta name="theme-color" content="#f7f7f3">
+  <title>Manual — Projeto Caridade</title>
   <link rel="stylesheet" href="manual.css">
 </head>
 <body>
-
   <header>
-    <h1>Projeto Caridade</h1>
-    <p>Um site para aproximar pessoas que querem doar de quem precisa de apoio.</p>
-    <a href="index.html">Voltar para a apresentação</a>
+    <h1>Manual do projeto</h1>
+    <p>Como acessar e executar o Projeto Caridade.</p>
+    <nav aria-label="Documentação">
+      <a href="index.html">Projeto</a>
+      <a href="relatorio.html">Melhorias</a>
+      <a href="manual.html" aria-current="page">Manual</a>
+      <a href="visual.html">Home e imagens</a>
+    </nav>
   </header>
-
   <main>
     <section>
-      <h2>Sobre o projeto</h2>
-      <p>
-        Utilizei HTML, CSS e JavaScript para criar as páginas.
-        O Firebase cuida das contas dos usuários e do salvamento dos dados.
-      </p>
-    </section>
-
-    <section>
-      <h2>Como funciona</h2>
+      <h2>Usar a aplicação</h2>
       <ol>
-        <li>Crie uma conta ou entre com seu e-mail e senha.</li>
+        <li>Crie uma conta ou entre com e-mail e senha.</li>
         <li>Consulte os itens disponíveis por categoria.</li>
-        <li>Para doar, preencha os dados do item e escolha uma foto ou um link de imagem.</li>
-        <li>No perfil, altere sua foto, contato, região e participação.</li>
-        <li>Acompanhe as fotos das novas doações feitas pela sua conta.</li>
+        <li>Para cadastrar uma doação, preencha os dados do item e adicione uma imagem ou seu link.</li>
+        <li>No perfil, consulte ou edite as informações disponíveis para a conta.</li>
       </ol>
+      <p>Esses recursos dependem da configuração e das permissões do Firebase.</p>
     </section>
-
     <section>
-      <h2>Melhorias realizadas</h2>
-      <ul>
-        <li>Mensagens mais claras nos formulários.</li>
-        <li>Correção da identificação da conta ao cadastrar uma doação.</li>
-        <li>Bloqueio de envios repetidos e manutenção dos dados em caso de erro.</li>
-        <li>Inclusão de fotos com prévia e redução do tamanho do arquivo.</li>
-        <li>Salvamento da foto e dos dados editáveis do perfil.</li>
-        <li>Ajustes na navegação pelo teclado e na organização da Home.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Como executar</h2>
-      <p>Com Python 3 instalado, execute na pasta do projeto:</p>
+      <h2>Executar localmente</h2>
+      <p>Requisitos: Python 3 e navegador atualizado. Na pasta raiz do projeto, execute:</p>
       <pre><code>python -m http.server 5500 --directory paginas</code></pre>
-      <p>Depois, abra <a href="http://localhost:5500">localhost:5500</a>.</p>
-      <p>As contas e o salvamento dos dados dependem da configuração do Firebase e das permissões do banco.</p>
+      <p>Abra <a href="http://localhost:5500">http://localhost:5500</a>. Use um servidor local porque o menu da aplicação carrega arquivos com <code>fetch</code>.</p>
+      <p>Encerre o servidor com <code>Ctrl+C</code>.</p>
     </section>
-
     <section>
-      <h2>Testes</h2>
-      <p>
-        Incluí testes automáticos para conferir os formulários e as principais alterações.
-        Eles usam respostas simuladas e não substituem os testes com o Firebase real.
-      </p>
-      <p>Com Node.js instalado, execute:</p>
-      <pre><code>node tests/run.cjs</code></pre>
+      <h2>Executar testes</h2>
+      <p>Com Node.js instalado, execute na pasta raiz:</p>
+      <pre><code>node tests/run.cjs
+node tests/home.cjs
+node tests/auth.cjs</code></pre>
+      <p>Os testes usam respostas simuladas do Firebase e não substituem a validação com uma conta e um banco reais.</p>
     </section>
-
-    <section>
-      <h2>Próximos ajustes</h2>
-      <ul>
-        <li>Integrar os formulários que ainda não enviam dados.</li>
-        <li>Separar a lista de itens adquiridos por usuário.</li>
-        <li>Melhorar as permissões de acesso aos produtos.</li>
-      </ul>
-    </section>
-
     <section>
       <h2>Links</h2>
       <ul>
         <li><a href="https://github.com/matheusArthur/site-caridade">Código no GitHub</a></li>
-        <li><a href="https://creative-taffy-2ff166.netlify.app">Site no Netlify</a></li>
+        <li><a href="https://creative-taffy-2ff166.netlify.app/html/index.html">Aplicação no Netlify</a></li>
       </ul>
     </section>
   </main>
-
-  <footer>
-    <p>Projeto Caridade — Matheus Arthur</p>
-  </footer>
-
+  <footer><p>Projeto Caridade — Matheus Arthur</p></footer>
 </body>
 </html>
-
-
