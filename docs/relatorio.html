@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>Testes e melhorias</h1>
-    <p>Resumo das alterações verificadas no Projeto Caridade.</p>
+    <p>O que refinei, como verifiquei e o que ainda precisa de validação.</p>
     <nav aria-label="Documentação">
       <a href="index.html">Projeto</a>
       <a href="relatorio.html" aria-current="page">Melhorias</a>
@@ -20,39 +20,46 @@
   </header>
   <main>
     <section>
-      <h2>Testes</h2>
-      <p>31 testes automatizados passaram: 15 gerais, 5 da Home e 11 de autenticação.</p>
+      <h2>Testes e evidências</h2>
+      <p>Os 31 testes automatizados passaram: 15 testes gerais, 5 da Home e 11 de autenticação. Eles cobrem validação de formulários, interações da interface e respostas simuladas durante o cadastro.</p>
       <pre><code>node tests/run.cjs
 node tests/home.cjs
 node tests/auth.cjs</code></pre>
-      <p>Os testes usam respostas simuladas do Firebase. Não confirmam login, gravações ou permissões no serviço real.</p>
+      <p>Os resultados indicam que os cenários simulados funcionam como esperado. Como o Firebase foi simulado, os testes não comprovam login, gravações nem regras de acesso em produção.</p>
     </section>
     <section>
-      <h2>Melhorias principais</h2>
+      <h2>Melhorias realizadas</h2>
+      <p>Revisei os fluxos com atenção aos pontos em que o visitante poderia ficar sem orientação, como campos inválidos, falhas ao salvar ou envios repetidos. As mensagens passaram a explicar melhor os erros, e os botões permitem tentar novamente quando uma operação falha.</p>
       <ul>
-        <li>Validação de formulários, mensagens de erro mais claras e bloqueio de envios repetidos.</li>
-        <li>Cadastro de doações com prévia de imagem; arquivos JPG, PNG e WebP até 10 MB são reduzidos para no máximo 800 px no lado maior.</li>
-        <li>Perfil atualizado com informações da conta e edição dos dados disponíveis.</li>
-        <li>Home com quatro opções de contribuição e navegação pelo teclado.</li>
-        <li>Ajustes de contraste, foco visível e layout para telas menores.</li>
+        <li>Validação de e-mail e senha, com mensagens em português.</li>
+        <li>Prevenção de envios duplicados durante o processamento.</li>
+        <li>Cadastro de doações com pré-visualização de imagem.</li>
+        <li>Arquivos JPG, PNG e WebP de até 10 MB são reduzidos para no máximo 800 px no lado maior.</li>
+        <li>Perfil associado às informações disponíveis da conta.</li>
+        <li>Foco visível pelo teclado, melhor contraste e adaptação a telas menores.</li>
       </ul>
     </section>
     <section>
+      <h2>Decisões de interface</h2>
+      <p>Na Home, organizei quatro formas de contribuição — alimentos, roupas, higiene e tempo — em opções interativas. A escolha atualiza o conteúdo e o link de ação, deixando o próximo passo mais claro. Também mantive a navegação por teclado para que a interação não dependa somente do mouse.</p>
+    </section>
+    <section>
       <h2>Limitações e próximos passos</h2>
+      <p>A aplicação ainda precisa de uma rodada de integração com o Firebase real. Antes de considerar os fluxos concluídos, é necessário testar uma conta, confirmar as gravações e revisar as regras de acesso.</p>
       <ul>
-        <li>Validar login, salvamento e regras com o Firebase real.</li>
-        <li>Separar as solicitações por usuário e revisar a segurança dos dados exibidos.</li>
-        <li>Integrar os formulários que ainda não enviam informações.</li>
+        <li>Separar solicitações e histórico por usuário.</li>
+        <li>Integrar os formulários que ainda não enviam dados.</li>
+        <li>Revisar a segurança dos dados exibidos e as permissões do banco.</li>
         <li>O sistema não processa pagamentos.</li>
       </ul>
     </section>
     <section>
       <h2>Publicação</h2>
+      <p>O código-fonte está no GitHub e a aplicação está hospedada no Netlify. A versão do GitHub Pages ainda não está publicada.</p>
       <ul>
         <li><a href="https://github.com/matheusArthur/site-caridade">Repositório no GitHub</a></li>
         <li><a href="https://creative-taffy-2ff166.netlify.app/html/index.html">Aplicação no Netlify</a></li>
       </ul>
-      <p class="notice">O GitHub Pages ainda não está publicado.</p>
     </section>
   </main>
   <footer><p>Projeto Caridade — Matheus Arthur</p></footer>

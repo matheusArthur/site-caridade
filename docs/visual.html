@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>Home e imagens</h1>
-    <p>Resumo das alterações na página inicial.</p>
+    <p>Uma página inicial direta, com caminhos claros para participar.</p>
     <nav aria-label="Documentação">
       <a href="index.html">Projeto</a>
       <a href="relatorio.html">Melhorias</a>
@@ -20,12 +20,13 @@
   </header>
   <main>
     <section>
-      <h2>Home</h2>
-      <ul>
-        <li>A página oferece opções interativas para alimentos, roupas, higiene e tempo.</li>
-        <li>Ao selecionar uma opção, a imagem, o texto e o link correspondente são atualizados.</li>
-        <li>A navegação aceita teclado e se adapta a telas menores.</li>
-      </ul>
+      <h2>Organização da Home</h2>
+      <p>Na revisão da página inicial, priorizei uma leitura rápida e ações fáceis de localizar. As quatro opções — alimentos, roupas, higiene e tempo — dão ao visitante mais de um caminho para contribuir e ajudam a apresentar a proposta sem exigir que ele percorra uma página extensa.</p>
+      <p>Ao selecionar uma opção, a interface atualiza a imagem, o texto e o link relacionado. Assim, a escolha tem um resultado visível e conduz a uma ação compatível com o interesse do visitante.</p>
+    </section>
+    <section>
+      <h2>Acessibilidade e adaptação</h2>
+      <p>As opções podem ser percorridas pelo teclado, e a interface indica qual delas está selecionada. O layout também se reorganiza em telas menores. Esses ajustes procuram manter a navegação compreensível em diferentes dispositivos e formas de interação.</p>
     </section>
     <section>
       <h2>Imagens</h2>
@@ -33,7 +34,7 @@
     </section>
     <section>
       <h2>Verificação</h2>
-      <p>Os cinco testes da Home verificam a troca das opções, a navegação pelo teclado e a existência das imagens utilizadas. Eles usam ambiente simulado e não verificam operações do Firebase.</p>
+      <p>Os cinco testes automatizados da Home verificam a atualização de conteúdo e links, a navegação pelo teclado e a existência dos arquivos utilizados. Eles usam um ambiente simulado e não verificam operações do Firebase.</p>
       <pre><code>node tests/home.cjs</code></pre>
     </section>
   </main>

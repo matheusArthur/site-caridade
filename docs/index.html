@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>Projeto Caridade</h1>
-    <p>Aplicação web para aproximar pessoas que querem doar de quem precisa de apoio.</p>
+    <p>Uma aplicação acadêmica para aproximar pessoas que querem doar de quem procura apoio.</p>
     <nav aria-label="Documentação">
       <a href="index.html" aria-current="page">Projeto</a>
       <a href="relatorio.html">Melhorias</a>
@@ -20,43 +20,47 @@
   </header>
   <main>
     <section>
-      <h2>Objetivo</h2>
-      <p>O projeto reúne itens para doação e informações sobre formas de contribuição. O impacto esperado é facilitar o contato entre doadores e pessoas que procuram apoio; esse impacto ainda não foi medido com usuários.</p>
+      <h2>Uma ideia com propósito</h2>
+      <p>Como estudante universitário, desenvolvi este projeto para aplicar conhecimentos de desenvolvimento web a uma necessidade social: tornar mais simples encontrar oportunidades de doação e divulgar itens disponíveis. A proposta é reunir, em um só lugar, informações que ajudem quem deseja contribuir e quem está procurando apoio.</p>
+      <p>O site organiza a navegação por categorias e oferece caminhos distintos para consultar ou cadastrar itens. O impacto que espero é facilitar esse primeiro contato; ainda não realizei uma pesquisa com usuários que permita medir resultados na comunidade.</p>
     </section>
     <section>
-      <h2>Funcionalidades</h2>
+      <h2>Como a aplicação ajuda</h2>
       <ul>
-        <li>Criar conta, entrar e recuperar senha.</li>
-        <li>Cadastrar doações e consultar itens por categoria.</li>
-        <li>Adicionar imagem ao cadastro de um item.</li>
-        <li>Editar informações e foto do perfil.</li>
+        <li>Criação de conta, login e recuperação de senha.</li>
+        <li>Consulta de itens por categoria e acesso aos detalhes.</li>
+        <li>Cadastro de doações com opção de adicionar uma imagem.</li>
+        <li>Perfil com informações editáveis vinculadas à conta.</li>
       </ul>
+      <p>Um cuidado importante foi tornar o cadastro mais compreensível: a imagem pode ser pré-visualizada, e o formulário informa quando há erro para que a pessoa possa corrigir e tentar novamente.</p>
     </section>
     <section>
-      <h2>Tecnologias e validação</h2>
-      <p>Frontend em HTML, CSS e JavaScript; autenticação e dados com Firebase. Os 31 testes automatizados passaram usando respostas simuladas. Eles não validam operações reais no Firebase.</p>
-      <p><a href="relatorio.html">Ver resumo dos testes e das melhorias</a></p>
+      <h2>Decisões de desenvolvimento</h2>
+      <p>Construí as páginas com HTML, CSS e JavaScript. Usei Firebase Authentication para o acesso às contas e Cloud Firestore para os dados. Essa combinação permitiu concentrar o trabalho na interface e nos fluxos da aplicação, sem criar um servidor próprio para esta versão acadêmica.</p>
+      <p>Na Home, as opções de contribuição atualizam o conteúdo e o link de ação. Também cuidei da navegação por teclado e da adaptação do layout a telas menores, para que os recursos principais sejam fáceis de localizar em diferentes dispositivos.</p>
     </section>
     <section>
       <h2>Imagens</h2>
       <p>A interface utiliza seis imagens ilustrativas, disponíveis em <code>paginas/img/</code>.</p>
-      <p><a href="visual.html">Ver informações da Home</a></p>
+      <p><a href="visual.html">Conhecer as alterações da Home</a></p>
+    </section>
+    <section>
+      <h2>Validação e próximos passos</h2>
+      <p>Os 31 testes automatizados passaram e cobrem validações, interações da Home e fluxos de formulário com respostas simuladas. Eles ajudam a verificar o comportamento do código, mas não comprovam login ou gravações no Firebase real.</p>
+      <p>Antes de ampliar o uso, ainda é necessário validar as regras de acesso do banco, separar as solicitações por usuário e integrar formulários que não enviam dados. O projeto não processa pagamentos.</p>
+      <p><a href="relatorio.html">Consultar testes e melhorias</a></p>
     </section>
     <section>
       <h2>Executar localmente</h2>
       <p>Na pasta raiz do projeto, com Python 3 instalado, execute:</p>
       <pre><code>python -m http.server 5500 --directory paginas</code></pre>
-      <p>Abra <a href="http://localhost:5500">localhost:5500</a>. Os recursos de conta e dados dependem da configuração e das permissões do Firebase.</p>
-      <p><a href="manual.html">Abrir o manual</a></p>
+      <p>Depois, abra <a href="http://localhost:5500">localhost:5500</a>. Os recursos de conta e dados dependem da configuração e das permissões do Firebase.</p>
+      <p><a href="manual.html">Ler o manual de execução</a></p>
     </section>
     <section>
-      <h2>Limitações atuais</h2>
-      <p>Alguns formulários ainda não enviam dados, o histórico de solicitações precisa ser separado por usuário e as regras do banco precisam de validação. O sistema não processa pagamentos.</p>
-    </section>
-    <section>
-      <h2>Links</h2>
+      <h2>Acesse o projeto</h2>
       <ul>
-        <li><a href="https://github.com/matheusArthur/site-caridade">Código no GitHub</a></li>
+        <li><a href="https://github.com/matheusArthur/site-caridade">Código-fonte no GitHub</a></li>
         <li><a href="https://creative-taffy-2ff166.netlify.app/html/index.html">Aplicação no Netlify</a></li>
         <li><a href="entrega-final.html">Resumo da entrega</a></li>
       </ul>

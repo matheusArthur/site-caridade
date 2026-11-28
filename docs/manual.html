@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>Manual do projeto</h1>
-    <p>Como acessar e executar o Projeto Caridade.</p>
+    <p>Como navegar na aplicação e executá-la localmente.</p>
     <nav aria-label="Documentação">
       <a href="index.html">Projeto</a>
       <a href="relatorio.html">Melhorias</a>
@@ -20,34 +20,39 @@
   </header>
   <main>
     <section>
+      <h2>Sobre a aplicação</h2>
+      <p>O Projeto Caridade reúne itens para doação e formas de contribuição em uma interface web. A proposta é ajudar o visitante a encontrar uma categoria, consultar os itens disponíveis ou cadastrar uma nova doação.</p>
+      <p>O acesso às contas usa Firebase Authentication e os dados dependem do Cloud Firestore. Para que login e gravações funcionem, a configuração do Firebase e as regras do banco precisam estar ativas e autorizadas.</p>
+    </section>
+    <section>
       <h2>Usar a aplicação</h2>
       <ol>
         <li>Crie uma conta ou entre com e-mail e senha.</li>
-        <li>Consulte os itens disponíveis por categoria.</li>
-        <li>Para cadastrar uma doação, preencha os dados do item e adicione uma imagem ou seu link.</li>
+        <li>Na navegação, escolha uma categoria e consulte os itens disponíveis.</li>
+        <li>Para cadastrar uma doação, preencha os dados do item e adicione uma imagem ou um link.</li>
         <li>No perfil, consulte ou edite as informações disponíveis para a conta.</li>
       </ol>
-      <p>Esses recursos dependem da configuração e das permissões do Firebase.</p>
+      <p>Os testes automatizados do projeto não substituem a validação desses passos com uma conta real.</p>
     </section>
     <section>
       <h2>Executar localmente</h2>
-      <p>Requisitos: Python 3 e navegador atualizado. Na pasta raiz do projeto, execute:</p>
+      <p>Requisitos: Python 3 e um navegador atualizado. Abra um terminal na pasta raiz do projeto e execute:</p>
       <pre><code>python -m http.server 5500 --directory paginas</code></pre>
-      <p>Abra <a href="http://localhost:5500">http://localhost:5500</a>. Use um servidor local porque o menu da aplicação carrega arquivos com <code>fetch</code>.</p>
-      <p>Encerre o servidor com <code>Ctrl+C</code>.</p>
+      <p>Acesse <a href="http://localhost:5500">http://localhost:5500</a>. É necessário usar um servidor local porque o menu carrega arquivos com <code>fetch</code>; abrir o HTML diretamente pode impedir esse carregamento.</p>
+      <p>Para encerrar o servidor, volte ao terminal e pressione <code>Ctrl+C</code>.</p>
     </section>
     <section>
-      <h2>Executar testes</h2>
-      <p>Com Node.js instalado, execute na pasta raiz:</p>
+      <h2>Executar os testes</h2>
+      <p>Os testes exigem Node.js. Na pasta raiz do projeto, execute:</p>
       <pre><code>node tests/run.cjs
 node tests/home.cjs
 node tests/auth.cjs</code></pre>
-      <p>Os testes usam respostas simuladas do Firebase e não substituem a validação com uma conta e um banco reais.</p>
+      <p>Os 31 testes usam respostas simuladas do Firebase. Eles verificam partes do código e da interface, mas não confirmam login, gravações ou permissões no serviço real.</p>
     </section>
     <section>
-      <h2>Links</h2>
+      <h2>Links do projeto</h2>
       <ul>
-        <li><a href="https://github.com/matheusArthur/site-caridade">Código no GitHub</a></li>
+        <li><a href="https://github.com/matheusArthur/site-caridade">Código-fonte e README no GitHub</a></li>
         <li><a href="https://creative-taffy-2ff166.netlify.app/html/index.html">Aplicação no Netlify</a></li>
       </ul>
     </section>
